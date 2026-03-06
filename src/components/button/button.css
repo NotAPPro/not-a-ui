@@ -1,0 +1,90 @@
+.button {
+    display: inline-flex;
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    line-height: 1;
+    font-family: var(--font-family);
+    flex-direction: row;
+    gap: var(--spacing-xs);
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.button-sm {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+}
+.button-md {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-base);
+}
+.button-lg {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+}
+
+/* Variants */
+.button-solid {
+    background-color: var(--color);
+    color: var(--color-background);
+}
+.button-outline {
+    background: transparent;
+    border: 1px solid var(--color);
+    color: var(--color);
+}
+.button-ghost {
+    background: transparent;
+    color: var(--color);
+}
+
+/* hover */
+.button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+.button-outline:hover:not(:disabled) {
+    background-color: var(--color);
+    color: var(--color-text);
+}
+.button-ghost:hover:not(:disabled) {
+    opacity: 0.7;
+}
+.button-solid:hover:not(:disabled) {
+    transform: scale(1.02);
+}
+
+/* Colors */
+.button-default {
+    --color: var(--color-default);
+}
+.button-primary {
+    --color: var(--color-primary);
+}
+.button-success {
+    --color: var(--color-success);
+}
+.button-error {
+    --color: var(--color-error);
+}
+.button-warning {
+    --color: var(--color-warning);
+}
+.button-info {
+    --color: var(--color-info);
+}
+
+/* Icon spacing */
+.button-icon-left {
+    margin-right: var(--spacing-xs);
+}
+.button-icon-right {
+    margin-left: var(--spacing-xs);
+}

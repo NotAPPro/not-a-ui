@@ -1,0 +1,67 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Spacing */
+.stack-spacing-xs {
+    gap: var(--spacing-xs);
+}
+
+.stack-spacing-sm {
+    gap: var(--spacing-sm);
+}
+
+.stack-spacing-md {
+    gap: var(--spacing-md);
+}
+
+.stack-spacing-lg {
+    gap: var(--spacing-lg);
+}
+
+.stack-spacing-xl {
+    gap: var(--spacing-xl);
+}
+
+/* Align Items */
+.stack-align-start {
+    align-items: flex-start;
+}
+
+.stack-align-center {
+    align-items: center;
+}
+
+.stack-align-end {
+    align-items: flex-end;
+}
+
+.stack-align-stretch {
+    align-items: stretch;
+}
+
+/* Justify Content */
+.stack-justify-start {
+    justify-content: flex-start;
+}
+
+.stack-justify-center {
+    justify-content: center;
+}
+
+.stack-justify-end {
+    justify-content: flex-end;
+}
+
+.stack-justify-between {
+    justify-content: space-between;
+}
+
+.stack-justify-around {
+    justify-content: space-around;
+}
+
+.stack-justify-evenly {
+    justify-content: space-evenly;
+}

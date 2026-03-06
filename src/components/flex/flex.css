@@ -1,0 +1,96 @@
+.flex {
+    display: flex;
+}
+
+/* Direction */
+.flex-direction-row {
+    flex-direction: row;
+}
+
+.flex-direction-row-reverse {
+    flex-direction: row-reverse;
+}
+
+.flex-direction-column {
+    flex-direction: column;
+}
+
+.flex-direction-column-reverse {
+    flex-direction: column-reverse;
+}
+
+/* Spacing */
+.flex-spacing-xs {
+    gap: var(--spacing-xs);
+}
+
+.flex-spacing-sm {
+    gap: var(--spacing-sm);
+}
+
+.flex-spacing-md {
+    gap: var(--spacing-md);
+}
+
+.flex-spacing-lg {
+    gap: var(--spacing-lg);
+}
+
+.flex-spacing-xl {
+    gap: var(--spacing-xl);
+}
+
+/* Align Items */
+.flex-align-start {
+    align-items: flex-start;
+}
+
+.flex-align-center {
+    align-items: center;
+}
+
+.flex-align-end {
+    align-items: flex-end;
+}
+
+.flex-align-stretch {
+    align-items: stretch;
+}
+
+/* Justify Content */
+.flex-justify-start {
+    justify-content: flex-start;
+}
+
+.flex-justify-center {
+    justify-content: center;
+}
+
+.flex-justify-end {
+    justify-content: flex-end;
+}
+
+.flex-justify-between {
+    justify-content: space-between;
+}
+
+.flex-justify-around {
+    justify-content: space-around;
+}
+
+.flex-justify-evenly {
+    justify-content: space-evenly;
+}
+
+/* Wrap */
+.flex-wrap-nowrap {
+    flex-wrap: nowrap;
+}
+
+.flex-wrap-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-wrap-wrap-reverse {
+    flex-wrap: wrap-reverse;
+}

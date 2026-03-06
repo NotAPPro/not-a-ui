@@ -1,0 +1,117 @@
+/* 基本スタイル */
+.progress {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    position: relative;
+    appearance: none;
+    width: 100%;
+    height: calc(var(--size) / 1.5);
+    display: block;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-text);
+    overflow: hidden;
+}
+
+.progress-container {
+    position: relative;
+    width: 100%;
+}
+
+.progress-label {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* サイズ */
+.progress-sm {
+    --size: var(--spacing-sm); /* 4px */
+}
+
+.progress-md {
+    --size: var(--spacing-md); /* 8px */
+}
+
+.progress-lg {
+    --size: var(--spacing-lg); /* 16px */
+}
+
+/* WebKit */
+.progress::-webkit-progress-bar {
+    background-color: var(--color-text);
+    border-radius: var(--border-radius);
+}
+
+.progress::-webkit-progress-value {
+    background-color: var(--color);
+    border-radius: var(--border-radius);
+    transition: width 0.3s ease;
+}
+
+/* Firefox */
+.progress::-moz-progress-bar {
+    background-color: var(--color);
+    border-radius: var(--border-radius);
+}
+
+/* 色定義 */
+.progress-primary {
+    --color: var(--color-primary);
+}
+.progress-success {
+    --color: var(--color-success);
+}
+.progress-warning {
+    --color: var(--color-warning);
+}
+.progress-error {
+    --color: var(--color-error);
+}
+.progress-info {
+    --color: var(--color-info);
+}
+.progress-default {
+    --color: var(--color-default);
+}
+
+/* 疑似要素でストライプアニメーション */
+.progress-striped::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%
+    );
+    background-size: 16px 16px;
+    pointer-events: none;
+    border-radius: var(--border-radius);
+}
+
+/* 疑似要素でストライプアニメーション */
+.progress-striped.progress-animated::after {
+    animation: progressStripe 1s linear infinite;
+}
+
+@keyframes progressStripe {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 16px 0;
+    }
+}

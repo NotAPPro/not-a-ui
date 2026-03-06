@@ -1,0 +1,54 @@
+.rating {
+    display: flex;
+    gap: calc(var(--size) * 0.25);
+    padding: var(--size);
+}
+
+.star {
+    position: relative;
+    cursor: pointer;
+    font-size: calc(var(--size) * 1.5);
+    color: var(--color-border);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.star::before {
+    content: "★";
+}
+
+.star-full::before {
+    color: var(--color-warning);
+}
+
+.star-partial::before {
+    background: linear-gradient(
+        to right,
+        var(--color-warning) var(--fill-percentage),
+        var(--color-border) var(--fill-percentage)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.star-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.star:hover:not(.star-disabled) {
+    transform: scale(1.1);
+}
+
+.rating-sm {
+    --size: var(--spacing-sm);
+}
+
+.rating-md {
+    --size: var(--spacing-md);
+}
+
+.rating-lg {
+    --size: var(--spacing-lg);
+}

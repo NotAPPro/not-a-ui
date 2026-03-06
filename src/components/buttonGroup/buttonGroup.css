@@ -1,0 +1,67 @@
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button-group-horizontal {
+    flex-direction: row;
+}
+
+.button-group-vertical {
+    flex-direction: column;
+}
+
+.button-group-spacing-sm:not(.button-group-attached) {
+    gap: var(--spacing-sm);
+}
+
+.button-group-spacing-md:not(.button-group-attached) {
+    gap: var(--spacing-md);
+}
+
+.button-group-spacing-lg:not(.button-group-attached) {
+    gap: var(--spacing-lg);
+}
+
+/* attached時の角丸処理 */
+.button-group-attached.button-group-horizontal .button:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.button-group-attached.button-group-horizontal .button:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.button-group-attached.button-group-vertical .button:not(:first-child) {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.button-group-attached.button-group-vertical .button:not(:last-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.button-group-attached.button-group-horizontal .button {
+    height: 100%;
+}
+
+.button-group-attached.button-group-vertical .button {
+    width: 100%;
+}
+
+/* スペーシング（gapの方が簡単） */
+.button-group-spacing-sm {
+    gap: var(--spacing-sm);
+}
+
+.button-group-spacing-md {
+    gap: var(--spacing-md);
+}
+
+.button-group-spacing-lg {
+    gap: var(--spacing-lg);
+}

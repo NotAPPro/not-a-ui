@@ -1,0 +1,213 @@
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    background-color: var(--color-background);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table thead {
+    background-color: var(--color-surface);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.table th {
+    padding: var(--spacing-md);
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--color-surface);
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Empty state */
+.table-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    color: var(--color-secondary);
+    font-size: var(--font-size-base);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    min-height: 200px;
+}
+
+/* Sortable column styles */
+.table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: calc(var(--spacing-md) + 20px);
+}
+
+.table th.sortable:hover {
+    background-color: var(--color-border);
+}
+
+.table th.sortable::after {
+    content: "↕";
+    position: absolute;
+    right: var(--spacing-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    font-size: 12px;
+}
+
+.table th.sortable.sort-asc::after {
+    content: "↑";
+    opacity: 1;
+    color: var(--color-primary);
+}
+
+.table th.sortable.sort-desc::after {
+    content: "↓";
+    opacity: 1;
+    color: var(--color-primary);
+}
+
+/* Selectable row styles */
+.table.selectable tbody tr {
+    cursor: pointer;
+}
+
+.table.selectable tbody tr:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.table.selectable tbody tr.selected {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Loading state */
+.table.loading {
+    opacity: 0.4;
+    pointer-events: none;
+    color: var(--color-text);
+}
+
+/* Loading overlay */
+.table.loading::after {
+    position: absolute;
+    content: "Loading";
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text);
+    z-index: 10;
+    backdrop-filter: blur(1px);
+    animation: pulse 1.5s ease-in-out infinite, dots 1.5s ease-in-out infinite; /* ← 名前とタイミング調整 */
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 0.9;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes dots {
+    0%,
+    20% {
+        content: "Loading";
+    }
+    40% {
+        content: "Loading.";
+    }
+    60% {
+        content: "Loading..";
+    }
+    80%,
+    100% {
+        content: "Loading...";
+    }
+}
+
+/* Loading state */
+.table-container.loading .table {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .table {
+        font-size: var(--font-size-sm);
+    }
+
+    .table th,
+    .table td {
+        padding: var(--spacing-sm);
+    }
+
+    .table th {
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* Table container for horizontal scroll */
+.table-container {
+    overflow-x: auto;
+    border-radius: var(--border-radius);
+}
+
+.table-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: var(--color-surface);
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary);
+}

@@ -1,0 +1,85 @@
+.placeholder-line {
+    background-color: var(--color-border); /* テーマ統合 */
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-xs); /* 行間 */
+    height: var(--size);
+    border-radius: var(--radius);
+    cursor: progress;
+    position: relative;
+}
+
+.placeholder-line:last-child {
+    margin-bottom: 0;
+}
+
+.placeholder-sm {
+    --size: var(--spacing-sm);
+}
+
+.placeholder-md {
+    --size: var(--spacing-md);
+}
+
+.placeholder-lg {
+    --size: var(--spacing-lg);
+}
+
+/* variant スタイル */
+.placeholder-circular {
+    --radius: 50%;
+    width: var(--spacing-lg); /* デフォルト幅 */
+}
+
+.placeholder-rounded {
+    --radius: var(--border-radius);
+}
+
+.placeholder-rectangular {
+    --radius: 0;
+}
+
+.placeholder-pulse {
+    animation: pulse 1.5s ease-in-out infinite; /* 修正 */
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7; /* 50% → 0.5 */
+    }
+}
+
+/* 疑似要素でストライプアニメーション */
+.placeholder-stripe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%
+    );
+    background-size: 16px 16px;
+    pointer-events: none;
+    border-radius: var(--radius);
+    animation: stripe 1s linear infinite;
+}
+
+@keyframes stripe {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 16px 0;
+    }
+}

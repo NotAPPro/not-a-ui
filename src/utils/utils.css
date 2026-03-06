@@ -1,0 +1,56 @@
+/* Spacing */
+@import url("spacing.css");
+
+/* Text Color */
+.text-success {
+    color: var(--color-success);
+}
+.text-primary {
+    color: var(--color-primary);
+}
+.text-secondary {
+    color: var(--color-secondary);
+}
+.text-warning {
+    color: var(--color-warning);
+}
+.text-error {
+    color: var(--color-error);
+}
+.text-default {
+    color: var(--color-default);
+}
+.text-text {
+    color: var(--color-text);
+}
+
+/* Background Color */
+.bg-success {
+    background-color: var(--color-success);
+}
+.bg-primary {
+    background-color: var(--color-primary);
+}
+.bg-warning {
+    background-color: var(--color-warning);
+}
+.bg-error {
+    background-color: var(--color-error);
+}
+.bg-surface {
+    background-color: var(--color-surface);
+}
+.bg-background {
+    background-color: var(--color-background);
+}
+
+/* Text Size */
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+.text-base {
+    font-size: var(--font-size-base);
+}
+.text-lg {
+    font-size: var(--font-size-lg);
+}

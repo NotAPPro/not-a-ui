@@ -1,0 +1,23 @@
+.grid {
+    display: grid;
+}
+
+.grid-spacing-xs {
+    gap: var(--spacing-xs);
+}
+
+.grid-spacing-sm {
+    gap: var(--spacing-sm);
+}
+
+.grid-spacing-md {
+    gap: var(--spacing-md);
+}
+
+.grid-spacing-lg {
+    gap: var(--spacing-lg);
+}
+
+.grid-spacing-xl {
+    gap: var(--spacing-xl);
+}

@@ -1,0 +1,16 @@
+.divider {
+    background-color: var(--color-border); /* #b2b5ba */
+    flex-shrink: 0;
+}
+
+.divider-horizontal {
+    height: 1px;
+    width: 100%;
+    margin: var(--spacing-md) 0; /* 16px 0 */
+}
+
+.divider-vertical {
+    width: 1px;
+    height: 100%;
+    margin: 0 var(--spacing-md); /* 0 16px */
+}

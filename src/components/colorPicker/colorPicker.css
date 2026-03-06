@@ -1,0 +1,95 @@
+/* Reset default styles */
+.color-picker {
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+
+    /* 最小限のリセットのみ */
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Sizes */
+.color-picker-sm {
+    width: 32px;
+    height: 32px;
+}
+
+.color-picker-md {
+    width: 48px;
+    height: 48px;
+}
+
+.color-picker-lg {
+    width: 64px;
+    height: 64px;
+}
+
+/* Hover effect */
+.color-picker:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+/* Focus effect */
+.color-picker:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(51, 146, 241, 0.3);
+}
+
+/* Disabled state - この部分が重要！ */
+.color-picker:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    border-color: var(--color-border);
+    position: relative;
+}
+
+.color-picker:disabled::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.7) 4px,
+        rgba(255, 255, 255, 0.7) 8px
+    );
+    border-radius: calc(var(--border-radius) - 2px);
+    pointer-events: none;
+}
+
+.color-picker:disabled:hover {
+    transform: none;
+    border-color: var(--color-border);
+}
+
+/* WebKit specific styles */
+.color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius);
+}
+
+.color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: calc(var(--border-radius) - 2px);
+}
+
+/* Firefox specific styles */
+.color-picker::-moz-color-swatch {
+    border: none;
+    border-radius: calc(var(--border-radius) - 2px);
+}
+
+/* Active/pressed state */
+.color-picker:active:not(:disabled) {
+    transform: scale(0.98);
+}
